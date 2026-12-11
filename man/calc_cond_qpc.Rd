@@ -17,6 +17,9 @@ calc_cond_qpc(focal_trait, cor_trait, eigen_k, test_pcs, var_pcs)
 
 \item{var_pcs}{the vector of the PCs used to estimate Va}
 }
+\value{
+a list with myQ (the conditional Qpc statistic for each tested PC), mu_cond (conditional means), cond_va (conditional Va), and pvals (two-tailed p-values from a standard normal distribution)
+}
 \description{
 This function calculates conditional Qpc given given using the eigen decomposition of the kinship matrix and trait values.
 }
