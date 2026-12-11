@@ -6,6 +6,7 @@
 #' @param eigen_k named list from eigen decomposition of kinship matrix with 'vectors' and 'values'
 #' @param test_pcs the vector of PCs you want to test for selection 
 #' @param var_pcs the vector of the PCs used to estimate Va
+#' @return a list with myQ (the conditional Qpc statistic for each tested PC), mu_cond (conditional means), cond_va (conditional Va), and pvals (two-tailed p-values from a standard normal distribution)
 #' @export
 #' @examples
 #' calc_cond_qpc()
@@ -19,6 +20,6 @@ calc_cond_qpc = function(focal_trait, cor_trait, eigen_k, test_pcs, var_pcs){
   mu_cond = mean(focal_trait[1:dim(eigen_k$vectors)[1]]) + (cov_a/cor_va) * (cor_trait[1:dim(eigen_k$vectors)[1]] - mean(cor_trait))
   cond_va = focal_va - (cov_a^2)/cor_va
   myQ = ((focal_trait[1:dim(eigen_k$vectors)[1]] - mu_cond) %*% eigen_k$vectors[, test_pcs])/sqrt(eigen_k$values[test_pcs] * cond_va)
-  p_values = 1-pnorm(abs(myQ), mean=0, sd=1)
+  p_values = 2*pnorm(-abs(myQ), mean=0, sd=1) # two-tailed
   return(list(myQ = myQ, mu_cond = mu_cond, cond_va = cond_va, pvals = p_values))
 }
